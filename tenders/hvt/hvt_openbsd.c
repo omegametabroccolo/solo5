@@ -196,18 +196,6 @@ int hvt_guest_mprotect(void *t_arg, uint64_t addr_start, uint64_t addr_end,
 
 #if defined(VMM_IOC_MPROTECT_EPT)
     /*
-     * Host-side page protections:
-     *
-     * Ensure that guest-executable pages are not also executable, but are
-     * readable in the host.
-     */
-    int host_prot = prot;
-    host_prot &= ~(PROT_EXEC);
-    host_prot |= PROT_READ;
-    if (mprotect(vaddr_start, size, host_prot) == -1)
-        return -1;
-
-    /*
      * Guest-side page protections:
      */
     struct hvt_b *hvb = hvt->b;
@@ -219,7 +207,6 @@ int hvt_guest_mprotect(void *t_arg, uint64_t addr_start, uint64_t addr_end,
         return -1;
     }
 
-    vmep->vmep_vm_id = hvb->vcp_id;
     vmep->vmep_vcpu_id = hvb->vcpu_id;
 
     vmep->vmep_sgpa = addr_start;

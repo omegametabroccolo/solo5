@@ -210,6 +210,7 @@ int hvt_vcpu_loop(struct hvt *hvt)
                 break;
 #if defined(VMM_IOC_MPROTECT_EPT)
             case VMX_EXIT_EPT_VIOLATION:
+            case SVM_VMEXIT_NPF:
                 if (vei->vee.vee_fault_type == VEE_FAULT_PROTECT) {
                     errx(1, "VMM: host/guest translation fault: rip=0x%llx",
                          vei->vrs.vrs_gprs[VCPU_REGS_RIP]);
